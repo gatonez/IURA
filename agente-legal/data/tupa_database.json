@@ -1,0 +1,80 @@
+{
+  "SUNAT": {
+    "Reclamación Tributaria": {
+      "requisitos": ["Escrito fundamentado", "Poder vigente (si es rep. legal)", "Pruebas documentales"],
+      "plazo": "20 días hábiles",
+      "lugar": "Mesa de Partes Virtual SUNAT"
+    }
+  },
+  "Indecopi": {
+    "Denuncia Protección al Consumidor": {
+      "requisitos": ["Copia de DNI", "Comprobante de pago/contrato", "Reclamo previo (Hoja de Reclamación)"],
+      "tasa": "36.00 Soles (aprox)",
+      "lugar": "Mesa de Partes Virtual Indecopi"
+    }
+  },
+  "Poder Judicial": {
+    "Demanda de Alimentos": {
+      "requisitos": ["Partida de nacimiento (original)", "Copia DNI", "Pruebas de capacidad del demandado", "Dirección exacta"],
+      "tasa": "Exento de tasas (en la mayoría de casos)",
+      "lugar": "Mesa de Partes Electrónica (SINOE)"
+    },
+    "Acción de Amparo": {
+      "requisitos": ["Identificación del acto lesivo", "Copia DNI", "Pruebas documentales"],
+      "plazo": "60 días desde la afectación",
+      "lugar": "Juzgado Constitucional"
+    }
+  },
+  "SUNARP": {
+    "Inscripción de Compraventa de Inmueble": {
+      "requisitos": ["Parte Notarial de la Escritura Pública", "Formulario de solicitud de inscripción", "Pago de derechos registrales"],
+      "lugar": "SUNARP - Diario (Plataforma Digital de la Sunarp)"
+    },
+    "Constitución de Empresa (SAC/SRL)": {
+      "requisitos": ["Formulario de reserva de nombre", "Escritura Pública de constitución", "Aceptación de cargo de gerentes"],
+      "plazo": "2 a 3 días hábiles",
+      "lugar": "SUNARP - Registro de Personas Jurídicas"
+    }
+  },
+  "Notarías": {
+    "Carta Notarial": {
+      "requisitos": ["DNI del remitente", "Texto de la carta (duplicado)", "Dirección exacta del destinatario"],
+      "lugar": "Cualquier Notaría con jurisdicción en el domicilio del destinatario"
+    },
+    "Poder Fuera de Registro": {
+      "requisitos": ["DNI del poderdante", "Datos del apoderado", "Facultades específicas a otorgar"],
+      "lugar": "Notaría Pública"
+    }
+  },
+  "Municipalidades": {
+    "Licencia de Funcionamiento": {
+      "requisitos": ["Declaración Jurada", "Vigencia de Poder", "Certificado ITSE (Defensa Civil)"],
+      "lugar": "Plataforma de Atención al Ciudadano local"
+    },
+    "Recurso de Reconsideración de Multa": {
+      "requisitos": ["Escrito fundamentado", "Copia del acta de infracción", "Pruebas de descargo"],
+      "plazo": "15 días hábiles",
+      "lugar": "Mesa de Partes Municipal"
+    }
+  },
+  "SERVIR": {
+    "Apelación de Sanción Disciplinaria": {
+      "requisitos": ["Recurso de apelación dirigido al Tribunal del Servicio Civil", "Acto administrativo impugnado", "Pruebas"],
+      "plazo": "15 días hábiles",
+      "lugar": "Mesa de Partes de la Entidad Empleadora"
+    }
+  },
+  "SUSALUD": {
+    "Queja por Vulneración de Derechos en Salud": {
+      "requisitos": ["DNI", "Historia Clínica (si se tiene)", "Respuesta de la IPRESS (Opcional)"],
+      "lugar": "Plataforma Virtual de SUSALUD"
+    }
+  },
+  "OSINERGMIN": {
+    "Reclamo por Facturación Eléctrica": {
+      "requisitos": ["Copia de recibo objeto de reclamo", "DNI del titular", "Lectura actual del medidor"],
+      "plazo": "30 días hábiles para resolver",
+      "lugar": "Oficinas de la concesionaria (Luz del Sur/Enel)"
+    }
+  }
+}
