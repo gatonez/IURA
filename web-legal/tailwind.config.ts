@@ -10,28 +10,29 @@ const config: Config = {
     extend: {
       colors: {
         copper: {
-          DEFAULT: "#c67e3d",
-          light: "#e5a663",
-          dark: "#8c531a",
-          muted: "rgba(184,115,51,0.15)",
-          border: "rgba(184,115,51,0.4)",
-          glow: "rgba(184,115,51,0.1)",
+          DEFAULT: "#b5622a",
+          light:   "#d4844d",
+          dark:    "#8a4520",
+          muted:   "rgba(181,98,42,0.15)",
+          border:  "rgba(181,98,42,0.4)",
         },
-        black: {
-          deep: "#050505",
-          soft: "#0f0f0f",
+        ink: {
+          DEFAULT: "#0a0a0a",
+          900:     "#111111",
+          800:     "#1a1a1a",
+          700:     "#242424",
+          600:     "#2e2e2e",
+          500:     "#3a3a3a",
         },
-        glass: {
-          bg: "rgba(255,255,255,0.03)",
-          border: "rgba(255,255,255,0.08)",
+        sand: {
+          DEFAULT: "#e8e0d5",
+          dark:    "#c8bfb2",
+          muted:   "#a89f94",
         },
       },
       fontFamily: {
-        sans: ["Outfit", "sans-serif"],
-      },
-      backgroundImage: {
-        "copper-radial":
-          "radial-gradient(circle at 0% 0%, rgba(184,115,51,0.05) 0%, transparent 50%), radial-gradient(circle at 100% 100%, rgba(184,115,51,0.05) 0%, transparent 50%)",
+        sans:  ["var(--font-inter)", "system-ui", "sans-serif"],
+        serif: ["var(--font-playfair)", "Georgia", "serif"],
       },
     },
   },

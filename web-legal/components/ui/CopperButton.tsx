@@ -7,10 +7,10 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export function CopperButton({ variant = "primary", className = "", ...props }: Props) {
-  const base = "rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 flex items-center gap-2 disabled:opacity-50";
+  const base = "rounded-sm px-4 py-2 text-sm font-semibold transition-colors flex items-center gap-2 disabled:opacity-50";
   const styles = {
-    primary: "bg-copper text-black hover:bg-copper-light active:scale-95",
-    ghost: "text-gray-400 hover:text-copper hover:bg-copper-glow",
+    primary: "bg-copper hover:bg-copper-dark text-white",
+    ghost:   "text-sand-muted hover:text-copper hover:bg-ink-700 border border-ink-600 hover:border-copper-border",
   };
   return <button className={`${base} ${styles[variant]} ${className}`} {...props} />;
 }
