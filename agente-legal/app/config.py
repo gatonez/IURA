@@ -9,6 +9,13 @@ class Settings(BaseSettings):
     llm_model: str = "llama3.2"
     ollama_timeout: float = 120.0
 
+    # LLM provider — "ollama" | "openrouter"
+    llm_provider: str = "ollama"
+
+    # OpenRouter — modelos gratuitos (activo cuando llm_provider=openrouter)
+    openrouter_api_key: str = ""
+    openrouter_model: str = "nvidia/llama-3.1-nemotron-70b-instruct:free"
+
     # Voyage AI — embeddings voyage-law-2
     voyage_api_key: str = ""
 

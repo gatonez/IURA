@@ -1,7 +1,8 @@
 """
 engine.py — Motor RAG principal de khipu.
 
-Stack real: Voyage AI voyage-law-2 (embeddings) + MongoDB Atlas (vector store) + Ollama (LLM).
+Stack real: Voyage AI voyage-law-2 (embeddings) + MongoDB Atlas (vector store)
+            + Ollama o OpenRouter (LLM).
 Modo DEMO: sin dependencias externas, respuestas simuladas sin time.sleep.
 """
 from __future__ import annotations
@@ -163,9 +164,16 @@ class RAGEngine:
     def __init__(
         self,
         demo_mode: Optional[bool] = None,
+        # LLM provider
+        llm_provider: str = "ollama",
+        # Ollama
         llm_model: str = "llama3.2",
         ollama_base_url: str = "http://localhost:11434",
         ollama_timeout: float = 120.0,
+        # OpenRouter
+        openrouter_api_key: Optional[str] = None,
+        openrouter_model: str = "nvidia/llama-3.1-nemotron-70b-instruct:free",
+        # Embeddings + vector store
         voyage_api_key: Optional[str] = None,
         mongodb_uri: Optional[str] = None,
         mongodb_db: str = "khipu",
@@ -175,9 +183,12 @@ class RAGEngine:
         reranker_top_n: int = 5,
     ):
         self._demo = _DEMO_MODE_DEFAULT if demo_mode is None else demo_mode
+        self._llm_provider = llm_provider
         self._llm_model = llm_model
         self._ollama_base_url = ollama_base_url
         self._ollama_timeout = ollama_timeout
+        self._openrouter_api_key = openrouter_api_key
+        self._openrouter_model = openrouter_model
         self._voyage_api_key = voyage_api_key
         self._mongodb_uri = mongodb_uri or os.getenv("MONGODB_URI", "")
         self._mongodb_db = mongodb_db
@@ -199,15 +210,19 @@ class RAGEngine:
 
     def _connect_index(self):
         from llama_index.core import VectorStoreIndex, StorageContext, Settings as LlamaSettings
-        from llama_index.llms.ollama import Ollama
+        from rag_core.llm import build_llm
         from rag_core.embeddings import build_voyage_embed
         from rag_core.vector_store import build_vector_store
 
-        LlamaSettings.llm = Ollama(
-            model=self._llm_model,
-            base_url=self._ollama_base_url,
-            request_timeout=self._ollama_timeout,
+        LlamaSettings.llm = build_llm(
+            provider=self._llm_provider,
+            ollama_base_url=self._ollama_base_url,
+            ollama_model=self._llm_model,
+            ollama_timeout=self._ollama_timeout,
+            openrouter_api_key=self._openrouter_api_key,
+            openrouter_model=self._openrouter_model,
         )
+        logger.info("LLM provider: %s", self._llm_provider)
         LlamaSettings.embed_model = build_voyage_embed(self._voyage_api_key)
 
         vector_store = build_vector_store(
