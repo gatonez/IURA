@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modelo 2 — NEXUS | Consilium Iuris · Ortega & Cía.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #05091400;
+      --bg: #060D1B;
+      --bg-card: #0C1A30;
+      --bg-alt: #091525;
+      --bronze-200: #F0D8B0;
+      --bronze-300: #E8C89A;
+      --bronze-400: #D4A96A;
+      --bronze-500: #B87333;
+      --bronze-600: #8A5520;
+      --bronze-700: #4A2C08;
+      --gold: #D4AF37;
+      --muted: #6A5840;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--bronze-300);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       NAVIGATION — LATERAL + TOP HYBRID
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      backdrop-filter: blur(20px);
+      background: rgba(6,13,27,0.85);
+      border-bottom: 1px solid rgba(184,115,51,0.12);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #4A2C08, #150A02);
+      border: 1px solid var(--bronze-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 0 15px rgba(184,115,51,0.25);
+    }
+
+    .nav-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--bronze-300);
+    }
+
+    .nav-name small {
+      display: block;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .nav-menu a:hover { color: var(--bronze-300); }
+    .nav-menu a:hover::after { transform: scaleX(1); }
+
+    .nav-contact-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: linear-gradient(135deg, var(--bronze-500), var(--bronze-400));
+      border: none;
+      padding: 0.65rem 1.5rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .nav-contact-btn:hover {
+      background: linear-gradient(135deg, var(--gold), var(--bronze-300));
+    }
+
+    /* ============================================================
+       HERO — SPLIT LAYOUT
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* LEFT — Logo panel */
+    .hero-left {
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 4rem 4rem;
+    }
+
+    .hero-left-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 60% 50%, rgba(184,115,51,0.08) 0%, transparent 60%);
+    }
+
+    /* Concentric ring decoration */
+    .hero-rings {
+      position: absolute;
+      width: 110%;
+      height: 110%;
+      top: -5%;
+      left: -5%;
+      pointer-events: none;
+    }
+
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(184,115,51,0.08);
+    }
+
+    .hero-ring:nth-child(1) { inset: 10%; }
+    .hero-ring:nth-child(2) { inset: 20%; border-color: rgba(184,115,51,0.06); }
+    .hero-ring:nth-child(3) { inset: 30%; border-color: rgba(184,115,51,0.04); }
+
+    .hero-logo-container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    /* The main medallion */
+    .medallion {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #5A3A18 0%, #2A1508 45%, #0D0603 100%);
+      border: 2px solid var(--bronze-500);
+      box-shadow:
+        0 0 0 12px rgba(184,115,51,0.05),
+        0 0 0 24px rgba(184,115,51,0.025),
+        0 0 80px rgba(184,115,51,0.3),
+        0 0 200px rgba(184,115,51,0.1),
+        inset 0 0 40px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: medalPulse 5s ease-in-out infinite alternate;
+      position: relative;
+    }
+
+    @keyframes medalPulse {
+      from {
+        box-shadow: 0 0 0 12px rgba(184,115,51,0.05), 0 0 0 24px rgba(184,115,51,0.025),
+                    0 0 80px rgba(184,115,51,0.3), 0 0 200px rgba(184,115,51,0.1), inset 0 0 40px rgba(0,0,0,0.6);
+      }
+      to {
+        box-shadow: 0 0 0 12px rgba(184,115,51,0.1), 0 0 0 24px rgba(184,115,51,0.05),
+                    0 0 120px rgba(184,115,51,0.5), 0 0 250px rgba(184,115,51,0.15), inset 0 0 40px rgba(0,0,0,0.6);
+      }
+    }
+
+    /* Use actual logo here */
+    .medallion-content {
+      text-align: center;
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--bronze-400);
+    }
+
+    .medallion-icon { font-size: 4rem; display: block; opacity: 0.7; margin-bottom: 0.5rem; }
+    .medallion-text { font-size: 0.65rem; letter-spacing: 0.2em; display: block; }
+
+    .hero-firm-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.35em;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* RIGHT — Text panel */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 5rem 4rem 4rem;
+      position: relative;
+    }
+
+    .hero-right-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(9,21,37,0) 0%, rgba(9,21,37,0.5) 100%);
+      pointer-events: none;
+    }
+
+    /* Watermark behind text */
+    .hero-right-watermark {
+      position: absolute;
+      right: -10%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 70%;
+      opacity: 0.025;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tag-line {
+      width: 40px;
+      height: 1px;
+      background: var(--bronze-500);
+    }
+
+    .hero-tag-text {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.45em;
+      color: var(--bronze-500);
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--bronze-200);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title-sub {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 2vw, 1.6rem);
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      background: linear-gradient(135deg, var(--bronze-400), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 2rem;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-divider-line {
+      width: 60px;
+      height: 1px;
+      background: var(--bronze-600);
+    }
+
+    .hero-divider-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 3rem;
+      max-width: 480px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .stat-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--bronze-300);
+      line-height: 1;
+    }
+
+    .stat-number span {
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 200;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stat-divider {
+      width: 1px;
+      background: var(--bronze-700);
+      align-self: stretch;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: linear-gradient(135deg, var(--bronze-500), var(--gold));
+      padding: 0.9rem 2rem;
+      text-decoration: none;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold), var(--bronze-200));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .btn-gold:hover::before { opacity: 1; }
+    .btn-gold span { position: relative; z-index: 1; }
+
+    .btn-ghost {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bronze-400);
+      background: transparent;
+      border: 1px solid rgba(184,115,51,0.35);
+      padding: 0.9rem 2rem;
+      text-decoration: none;
+      transition: all 0.4s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--bronze-400);
+      background: rgba(184,115,51,0.06);
+    }
+
+    /* Vertical separator between columns */
+    .hero-separator {
+      position: absolute;
+      left: 50%;
+      top: 10%;
+      bottom: 10%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--bronze-700), transparent);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       TICKER / MARQUEE
+    ============================================================ */
+    .ticker {
+      background: var(--bronze-700);
+      border-top: 1px solid var(--bronze-600);
+      border-bottom: 1px solid var(--bronze-600);
+      padding: 0.6rem 0;
+      overflow: hidden;
+    }
+
+    .ticker-inner {
+      display: flex;
+      white-space: nowrap;
+      animation: tickerMove 30s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: var(--bronze-300);
+      text-transform: uppercase;
+      padding: 0 3rem;
+    }
+
+    .ticker-item span {
+      color: var(--gold);
+      margin: 0 1rem;
+    }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SERVICES — ASYMMETRIC GRID
+    ============================================================ */
+    .services {
+      padding: 6rem 3rem;
+      position: relative;
+    }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+
+    .services-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 200;
+      letter-spacing: 0.45em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .services-num {
+      font-family: 'Cinzel', serif;
+      font-size: 5rem;
+      font-weight: 400;
+      color: rgba(184,115,51,0.08);
+      line-height: 1;
+    }
+
+    .services-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 500;
+      color: var(--bronze-300);
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+    }
+
+    .services-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    /* Masonry-style services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 1.5rem;
+    }
+
+    .svc {
+      background: var(--bg-card);
+      border: 1px solid rgba(184,115,51,0.1);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s, transform 0.4s;
+      cursor: default;
+    }
+
+    .svc::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--bronze-500), var(--gold));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s;
+    }
+
+    .svc:hover { border-color: rgba(184,115,51,0.3); transform: translateY(-2px); }
+    .svc:hover::before { transform: scaleY(1); }
+
+    /* Grid placement */
+    .svc-1 { grid-column: 1 / 6; grid-row: 1; }
+    .svc-2 { grid-column: 6 / 9; grid-row: 1; }
+    .svc-3 { grid-column: 9 / 13; grid-row: 1; }
+    .svc-4 { grid-column: 1 / 4; grid-row: 2; }
+    .svc-5 { grid-column: 4 / 8; grid-row: 2; }
+    .svc-6 { grid-column: 8 / 13; grid-row: 2; }
+
+    .svc-number {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      color: rgba(184,115,51,0.1);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .svc-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.6;
+    }
+
+    .svc-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--bronze-300);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .svc-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .svc-arrow {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      font-size: 1rem;
+      color: var(--bronze-600);
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .svc:hover .svc-arrow { color: var(--gold); transform: translate(3px, -3px); }
+
+    /* ============================================================
+       PARTNERS — HORIZONTAL SCROLL CARDS
+    ============================================================ */
+    .partners {
+      padding: 6rem 0;
+      background: var(--bg-alt);
+      border-top: 1px solid rgba(184,115,51,0.1);
+      border-bottom: 1px solid rgba(184,115,51,0.1);
+      overflow: hidden;
+    }
+
+    .partners-header {
+      padding: 0 3rem;
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .partners-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 200;
+      letter-spacing: 0.45em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .partners-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 500;
+      color: var(--bronze-300);
+      letter-spacing: 0.1em;
+    }
+
+    .partners-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .partner {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      padding: 3rem;
+      border-right: 1px solid rgba(184,115,51,0.1);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+    }
+
+    .partner:last-child { border-right: none; }
+    .partner:hover { background: rgba(184,115,51,0.03); }
+
+    .partner-avatar {
+      width: 100px;
+      height: 120px;
+      background: linear-gradient(160deg, var(--bg-card), var(--bg));
+      border: 1px solid rgba(184,115,51,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .partner-avatar::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--bronze-600), var(--gold));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .partner:hover .partner-avatar::after { transform: scaleX(1); }
+
+    .partner-initials {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--bronze-600);
+    }
+
+    .partner-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .partner-role {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .partner-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--bronze-300);
+      letter-spacing: 0.1em;
+    }
+
+    .partner-specialty {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .partner-bar {
+      width: 30px;
+      height: 1px;
+      background: var(--bronze-600);
+      margin: 0.5rem 0;
+    }
+
+    .partner-contact {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 200;
+      letter-spacing: 0.2em;
+      color: var(--bronze-600);
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .partner-contact:hover { color: var(--bronze-400); }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    .cta-banner {
+      padding: 6rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(184,115,51,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-banner-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--bronze-700), transparent);
+    }
+
+    .cta-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 200;
+      letter-spacing: 0.45em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .cta-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 500;
+      color: var(--bronze-300);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .cta-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 200px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid rgba(184,115,51,0.12);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding: 4rem 3rem;
+    }
+
+    .footer-brand-block .footer-logo-text {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      color: var(--bronze-300);
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-brand-block .footer-sub {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-brand-block p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .footer-col-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: var(--bronze-500);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .footer-col ul li a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover { color: var(--bronze-300); }
+
+    .footer-bottom {
+      padding: 1.5rem 3rem;
+      border-top: 1px solid rgba(184,115,51,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-bottom p {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 200;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .footer-motto {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--bronze-600);
+      font-size: 0.9rem;
+    }
+
+    /* Label */
+    .model-label {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--bronze-500);
+      color: var(--bg);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      padding: 0.4rem 0.8rem;
+      z-index: 9999;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="model-label">Modelo 2 — Nexus</div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-left">
+      <div class="nav-badge">⚖</div>
+      <div class="nav-name">
+        Consilium Iuris
+        <small>Ortega &amp; Cía. · Abogados</small>
+      </div>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Servicios</a></li>
+      <li><a href="#">Socios</a></li>
+      <li><a href="#">Casos</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+    <a href="#" class="nav-contact-btn">
+      <span>Consulta Gratis</span>
+    </a>
+  </nav>
+
+  <!-- HERO SPLIT -->
+  <section class="hero">
+    <!-- LEFT: Logo -->
+    <div class="hero-left">
+      <div class="hero-left-bg"></div>
+      <div class="hero-rings">
+        <div class="hero-ring"></div>
+        <div class="hero-ring"></div>
+        <div class="hero-ring"></div>
+      </div>
+      <div class="hero-logo-container">
+        <div class="medallion">
+          <!-- Replace with: <img src="/logo-consilium.png" style="width:85%;height:85%;object-fit:contain;" /> -->
+          <div class="medallion-content">
+            <span class="medallion-icon">⚖️</span>
+            <span class="medallion-text">CONSILIUM IURIS</span>
+          </div>
+        </div>
+        <p class="hero-firm-name">· Nikh · Victoria ·</p>
+      </div>
+    </div>
+
+    <!-- VERTICAL LINE -->
+    <div class="hero-separator"></div>
+
+    <!-- RIGHT: Text -->
+    <div class="hero-right">
+      <div class="hero-right-bg"></div>
+
+      <div class="hero-tag">
+        <div class="hero-tag-line"></div>
+        <span class="hero-tag-text">Estudio Jurídico · Lima, Perú</span>
+      </div>
+
+      <h1 class="hero-title">Ortega<br/>&amp; Cía.</h1>
+      <p class="hero-title-sub">Consilium Iuris</p>
+
+      <div class="hero-divider">
+        <div class="hero-divider-line"></div>
+        <div class="hero-divider-diamond"></div>
+      </div>
+
+      <p class="hero-description">
+        Despacho jurídico de primer nivel especializado en derecho comercial
+        internacional, litigación compleja y consultoría empresarial de alto
+        impacto. Tres décadas de excelencia al servicio de empresas e individuos.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">20<span>+</span></div>
+          <div class="stat-label">Años de<br/>Experiencia</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-number">500<span>+</span></div>
+          <div class="stat-label">Casos<br/>Resueltos</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Socios<br/>Senior</div>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="#servicios" class="btn-gold"><span>Ver Servicios</span></a>
+        <a href="#contacto" class="btn-ghost">Agendar Consulta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">Derecho Comercial Internacional <span>✦</span></span>
+      <span class="ticker-item">Derecho Civil y Familia <span>✦</span></span>
+      <span class="ticker-item">Derecho Penal Corporativo <span>✦</span></span>
+      <span class="ticker-item">Derecho Administrativo <span>✦</span></span>
+      <span class="ticker-item">Arbitraje Internacional <span>✦</span></span>
+      <span class="ticker-item">Consultoría Empresarial <span>✦</span></span>
+      <span class="ticker-item">Due Diligence <span>✦</span></span>
+      <span class="ticker-item">Fusiones y Adquisiciones <span>✦</span></span>
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-item">Derecho Comercial Internacional <span>✦</span></span>
+      <span class="ticker-item">Derecho Civil y Familia <span>✦</span></span>
+      <span class="ticker-item">Derecho Penal Corporativo <span>✦</span></span>
+      <span class="ticker-item">Derecho Administrativo <span>✦</span></span>
+      <span class="ticker-item">Arbitraje Internacional <span>✦</span></span>
+      <span class="ticker-item">Consultoría Empresarial <span>✦</span></span>
+      <span class="ticker-item">Due Diligence <span>✦</span></span>
+      <span class="ticker-item">Fusiones y Adquisiciones <span>✦</span></span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicios">
+    <div class="services-header">
+      <div>
+        <p class="services-label">Áreas de Práctica</p>
+        <div class="services-num">06</div>
+      </div>
+      <div>
+        <h2 class="services-title">Expertise Jurídico<br/>de Alto Nivel</h2>
+        <p class="services-desc">Soluciones legales integrales para los desafíos más complejos del mundo empresarial y personal moderno.</p>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="svc svc-1">
+        <div class="svc-number">01</div>
+        <div class="svc-icon">🌐</div>
+        <h3 class="svc-title">Derecho Comercial Internacional</h3>
+        <p class="svc-text">Contratos internacionales, TLCs, inversión extranjera y resolución de controversias transfronterizas con presencia en múltiples jurisdicciones.</p>
+        <span class="svc-arrow">↗</span>
+      </div>
+
+      <div class="svc svc-2">
+        <div class="svc-number">02</div>
+        <div class="svc-icon">⚖️</div>
+        <h3 class="svc-title">Derecho Civil</h3>
+        <p class="svc-text">Litigación civil compleja, contratos, familia y sucesiones.</p>
+        <span class="svc-arrow">↗</span>
+      </div>
+
+      <div class="svc svc-3">
+        <div class="svc-number">03</div>
+        <div class="svc-icon">🏛️</div>
+        <h3 class="svc-title">Derecho Penal</h3>
+        <p class="svc-text">Defensa corporativa y particular, compliance penal, delitos económicos y lavado de activos.</p>
+        <span class="svc-arrow">↗</span>
+      </div>
+
+      <div class="svc svc-4">
+        <div class="svc-number">04</div>
+        <div class="svc-icon">📋</div>
+        <h3 class="svc-title">Derecho Administrativo</h3>
+        <p class="svc-text">Procedimientos, recursos y representación ante el Estado.</p>
+        <span class="svc-arrow">↗</span>
+      </div>
+
+      <div class="svc svc-5">
+        <div class="svc-number">05</div>
+        <div class="svc-icon">🤝</div>
+        <h3 class="svc-title">Arbitraje y Mediación</h3>
+        <p class="svc-text">Resolución alternativa en CCL, PUCP, CCI y CIADI. Árbitros internacionales en múltiples paneles de prestigio nacional e internacional.</p>
+        <span class="svc-arrow">↗</span>
+      </div>
+
+      <div class="svc svc-6">
+        <div class="svc-number">06</div>
+        <div class="svc-icon">💼</div>
+        <h3 class="svc-title">Consultoría Empresarial</h3>
+        <p class="svc-text">M&amp;A, due diligence, estructuración corporativa y gobierno empresarial para compañías de todos los sectores.</p>
+        <span class="svc-arrow">↗</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners" id="socios">
+    <div class="partners-header">
+      <div>
+        <p class="partners-label">Los Socios</p>
+        <h2 class="partners-title">Equipo de Liderazgo</h2>
+      </div>
+      <a href="#" class="btn-ghost" style="align-self:flex-end;">Ver todos →</a>
+    </div>
+
+    <div class="partners-cards">
+      <div class="partner">
+        <div class="partner-avatar">
+          <span class="partner-initials">JO</span>
+        </div>
+        <div class="partner-info">
+          <p class="partner-role">Socio Principal &amp; Fundador</p>
+          <h3 class="partner-name">Jesús Ortega</h3>
+          <div class="partner-bar"></div>
+          <p class="partner-specialty">Derecho Comercial Internacional<br/>y Arbitraje</p>
+          <a href="#" class="partner-contact">Ver Perfil →</a>
+        </div>
+      </div>
+
+      <div class="partner">
+        <div class="partner-avatar">
+          <span class="partner-initials">CA</span>
+        </div>
+        <div class="partner-info">
+          <p class="partner-role">Socio Senior</p>
+          <h3 class="partner-name">Carlos</h3>
+          <div class="partner-bar"></div>
+          <p class="partner-specialty">Derecho Civil<br/>y Litigación</p>
+          <a href="#" class="partner-contact">Ver Perfil →</a>
+        </div>
+      </div>
+
+      <div class="partner">
+        <div class="partner-avatar">
+          <span class="partner-initials">LE</span>
+        </div>
+        <div class="partner-info">
+          <p class="partner-role">Socio Senior</p>
+          <h3 class="partner-name">Lecca</h3>
+          <div class="partner-bar"></div>
+          <p class="partner-specialty">Derecho Penal<br/>Corporativo</p>
+          <a href="#" class="partner-contact">Ver Perfil →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner" id="contacto">
+    <div class="cta-banner-bg"></div>
+    <div class="cta-banner-line"></div>
+    <div>
+      <p class="cta-label">Consulta Confidencial</p>
+      <h2 class="cta-title">¿Necesita Asesoría Jurídica?</h2>
+      <p class="cta-text">Contáctenos hoy. Primera consulta sin costo. Discreción y confidencialidad garantizadas.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#" class="btn-gold"><span>Solicitar Consulta</span></a>
+      <a href="#" class="btn-ghost">+51 (1) 234-5678</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand-block">
+        <div class="footer-logo-text">Consilium Iuris</div>
+        <div class="footer-sub">Ortega &amp; Cía. · Abogados</div>
+        <p>Excelencia jurídica al servicio de la justicia desde nuestra fundación en Lima, Perú. Nikh · Victoria.</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Servicios</p>
+        <ul>
+          <li><a href="#">Comercial Internacional</a></li>
+          <li><a href="#">Derecho Civil</a></li>
+          <li><a href="#">Derecho Penal</a></li>
+          <li><a href="#">Administrativo</a></li>
+          <li><a href="#">Arbitraje</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Firma</p>
+        <ul>
+          <li><a href="#">Nosotros</a></li>
+          <li><a href="#">Socios</a></li>
+          <li><a href="#">Casos</a></li>
+          <li><a href="#">Blog Jurídico</a></li>
+          <li><a href="#">Carrera</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Contacto</p>
+        <ul>
+          <li><a href="#">San Isidro, Lima</a></li>
+          <li><a href="#">+51 (1) 234-5678</a></li>
+          <li><a href="#">info@consiliumiuris.pe</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Consilium Iuris Ortega &amp; Cía. · Todos los derechos reservados</p>
+      <span class="footer-motto">Nikh · Victoria</span>
+      <p>Colegio de Abogados de Lima</p>
+    </div>
+  </footer>
+
+</body>
+</html>
